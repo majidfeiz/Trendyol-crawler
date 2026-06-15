@@ -1,0 +1,34 @@
+services:
+  scraper:
+    build: .
+    # platform: linux/amd64  # uncomment on Apple Silicon / ARM hosts
+    volumes:
+      - ./output:/output
+    environment:
+      OUT_DIR: /output
+    # Default: run scraper.py (v2 — parallel, resume-aware, auto-Selenium fallback).
+    # Override at runtime:
+    #   docker compose run scraper python scraper.py --brand Nike --limit 50
+    #   docker compose run scraper python scraper.py --reset
+    #   docker compose run scraper python trendyol_scraper_selenium.py
+    command: python scraper.py
+
+  # Convenience target — requests-only scraper (no Selenium)
+  scraper-requests:
+    build: .
+    # platform: linux/amd64
+    volumes:
+      - ./output:/output
+    environment:
+      OUT_DIR: /output
+    command: python scraper.py --no-selenium
+
+  # Convenience target — pure Selenium scraper
+  scraper-selenium:
+    build: .
+    # platform: linux/amd64
+    volumes:
+      - ./output:/output
+    environment:
+      OUT_DIR: /output
+    command: python trendyol_scraper_selenium.py

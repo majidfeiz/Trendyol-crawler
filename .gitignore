@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+*.egg-info/
+
+# Scraper output
+output/
+products.jsonl
+trendyol_products.xlsx
+state.json
+scraper.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# webdriver-manager cache
+.wdm/
